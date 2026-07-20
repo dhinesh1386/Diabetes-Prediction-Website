@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}DiaPredictAI - Register{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center py-5 animate-fade-up">
+    <div class="col-md-6 col-lg-5">
+        <div class="glass-card">
+            <div class="text-center mb-4">
+                <i class="fa-solid fa-user-plus text-primary fa-3x mb-3"></i>
+                <h2 class="text-white">Create Account</h2>
+                <p class="text-white-50">Sign up to track and compare patient risk evaluations</p>
+            </div>
+            
+            <form action="{{ url_for('register') }}" method="POST">
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white-5 border-white-10 text-white-50"><i class="fa-solid fa-user"></i></span>
+                        <input type="text" class="form-control form-control-custom" id="username" name="username" placeholder="Choose a username" required>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white-5 border-white-10 text-white-50"><i class="fa-solid fa-key"></i></span>
+                        <input type="password" class="form-control form-control-custom" id="password" name="password" placeholder="Create a password" required>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="confirm_password" class="form-label">Confirm Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white-5 border-white-10 text-white-50"><i class="fa-solid fa-circle-check"></i></span>
+                        <input type="password" class="form-control form-control-custom" id="confirm_password" name="confirm_password" placeholder="Confirm your password" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary-gradient w-100 py-3 text-dark font-weight-bold">
+                    <i class="fa-solid fa-user-plus me-2 text-dark"></i> Create Account
+                </button>
+            </form>
+            
+            <div class="text-center mt-4">
+                <p class="text-white-50 mb-0">Already have an account? <a href="{{ url_for('login') }}" class="text-info text-decoration-none">Log in</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

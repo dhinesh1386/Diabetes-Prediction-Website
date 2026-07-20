@@ -1,0 +1,482 @@
+/* Import Premium Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg-dark: #070b19;
+    --bg-card: rgba(15, 22, 42, 0.75);
+    --bg-card-hover: rgba(22, 32, 62, 0.9);
+    --border-color: rgba(255, 255, 255, 0.08);
+    
+    --primary-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --secondary-gradient: linear-gradient(135deg, #b154fc 0%, #7622ff 100%);
+    --danger-gradient: linear-gradient(135deg, #ff0844 0%, #ffb199 100%);
+    --success-gradient: linear-gradient(135deg, #0ba360 0%, #3cba92 100%);
+    --warning-gradient: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+
+    --color-primary: #00f2fe;
+    --color-secondary: #b154fc;
+    --color-text-main: #f8fafc;
+    --color-text-muted: #94a3b8;
+    
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+/* Global Reset & Body Styling */
+body {
+    background-color: var(--bg-dark);
+    color: var(--color-text-main);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    padding-bottom: 60px;
+}
+
+/* Glowing Background Blobs for Visual Interest */
+body::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(circle, rgba(79, 172, 254, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+    z-index: -2;
+    pointer-events: none;
+}
+
+body::after {
+    content: '';
+    position: absolute;
+    bottom: 5%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, rgba(177, 84, 252, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
+    z-index: -2;
+    pointer-events: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+/* Navigation Styling - Glassmorphism Navbar */
+.navbar-custom {
+    background: rgba(15, 22, 42, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 0;
+    transition: all 0.3s ease;
+}
+
+.navbar-brand {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.5rem;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-link {
+    color: var(--color-text-muted) !important;
+    font-weight: 500;
+    transition: color 0.3s ease, transform 0.2s ease;
+    padding: 8px 16px !important;
+    border-radius: 8px;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--color-text-main) !important;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 24px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4);
+    background: var(--bg-card-hover);
+}
+
+/* Form Styling - Premium Inputs */
+.form-label {
+    font-weight: 500;
+    color: var(--color-text-main);
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.form-control-custom {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--color-text-main) !important;
+    border-radius: 10px !important;
+    padding: 12px 16px !important;
+    font-size: 0.95rem !important;
+    transition: all 0.3s ease !important;
+}
+
+.form-control-custom:focus {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: #00f2fe !important;
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.25) !important;
+    outline: none !important;
+}
+
+.form-control-custom::placeholder {
+    color: rgba(148, 163, 184, 0.5) !important;
+}
+
+/* Buttons - Premium Gradient styling */
+.btn-primary-gradient {
+    background: var(--primary-gradient);
+    color: #000;
+    font-weight: 600;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+}
+
+.btn-primary-gradient:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 242, 254, 0.5);
+    color: #000;
+}
+
+.btn-secondary-gradient {
+    background: var(--secondary-gradient);
+    color: #fff;
+    font-weight: 600;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(118, 34, 255, 0.3);
+}
+
+.btn-secondary-gradient:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(118, 34, 255, 0.5);
+    color: #fff;
+}
+
+.btn-outline-custom {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--color-text-main);
+    font-weight: 500;
+    padding: 12px 28px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-custom:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--color-text-main);
+    color: var(--color-text-main);
+}
+
+/* Prediction Badges */
+.badge-diabetic {
+    background: var(--danger-gradient);
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 10px 20px;
+    border-radius: 30px;
+    box-shadow: 0 4px 15px rgba(255, 8, 68, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.badge-nondiabetic {
+    background: var(--success-gradient);
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 10px 20px;
+    border-radius: 30px;
+    box-shadow: 0 4px 15px rgba(11, 163, 96, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Risk Indicator Bar */
+.risk-indicator-container {
+    height: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-top: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.risk-indicator-bar {
+    height: 100%;
+    width: 0%;
+    transition: width 0.8s cubic-bezier(0.1, 0.8, 0.3, 1), background-color 0.8s ease;
+}
+
+.risk-level-low {
+    background: var(--success-gradient);
+}
+.risk-level-moderate {
+    background: var(--warning-gradient);
+}
+.risk-level-high {
+    background: var(--danger-gradient);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-up {
+    animation: fadeInUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Footer Styling */
+footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 60px;
+    background: rgba(7, 11, 25, 0.9);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+/* Hero Section Styles */
+.hero-title {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 3.5rem;
+    background: linear-gradient(135deg, #fff 30%, #00f2fe 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-subtitle {
+    color: var(--color-text-muted);
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 35px;
+    font-weight: 300;
+}
+
+/* Dashboard Details Layout */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+@media (min-width: 992px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr 1.2fr;
+    }
+}
+
+.gauge-holder {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+}
+
+.gauge-center-text {
+    position: absolute;
+    top: 58%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.gauge-score {
+    font-size: 2.5rem;
+    font-weight: 800;
+    font-family: var(--font-heading);
+    line-height: 1;
+}
+
+.gauge-label {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Recommendations Card styles */
+.rec-item {
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-color);
+    margin-bottom: 12px;
+    transition: all 0.2s ease;
+}
+
+.rec-item:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.rec-icon {
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.rec-icon-danger {
+    background: rgba(255, 8, 68, 0.1);
+    color: #ff0844;
+}
+
+.rec-icon-warning {
+    background: rgba(246, 211, 101, 0.1);
+    color: #f6d365;
+}
+
+.rec-icon-success {
+    background: rgba(11, 163, 96, 0.1);
+    color: #3cba92;
+}
+
+.rec-body {
+    flex-grow: 1;
+}
+
+.rec-title {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.rec-text {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+}
+
+/* Table Design */
+.table-custom {
+    color: var(--color-text-main) !important;
+}
+
+.table-custom th {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-bottom: 2px solid var(--border-color) !important;
+    color: var(--color-text-muted) !important;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 16px !important;
+}
+
+.table-custom td {
+    background: transparent !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    padding: 16px !important;
+    vertical-align: middle;
+}
+
+/* Info tooltip styling */
+.info-tooltip-btn {
+    color: var(--color-text-muted);
+    background: none;
+    border: none;
+    padding: 0;
+    margin-left: 6px;
+    font-size: 0.85rem;
+    cursor: help;
+}
+
+.info-tooltip-btn:hover {
+    color: var(--color-primary);
+}
+
+/* Print View Formatting Rules */
+@media print {
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 12pt !important;
+        padding-bottom: 0 !important;
+    }
+    
+    body::before, body::after, .navbar, .btn, footer, .no-print {
+        display: none !important;
+    }
+    
+    .glass-card {
+        background: transparent !important;
+        border: 1px solid #cccccc !important;
+        box-shadow: none !important;
+        margin-bottom: 20px !important;
+        padding: 15px !important;
+        page-break-inside: avoid !important;
+    }
+    
+    .text-muted, var(--color-text-muted) {
+        color: #555555 !important;
+    }
+    
+    .gauge-holder {
+        display: none !important; /* Hide canvas chart in print, print text details instead */
+    }
+    
+    .print-only {
+        display: block !important;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        color: #000000 !important;
+    }
+}
+
+.print-only {
+    display: none;
+}

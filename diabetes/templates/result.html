@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}DiaPredictAI - Diagnostic Result{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-4 animate-fade-up">
+    <div class="col-md-10 col-lg-8">
+        
+        <!-- main result card -->
+        <div class="glass-card text-center mb-4">
+            <span class="text-white-50 d-block small mb-2">DIAGNOSTIC OUTCOME</span>
+            
+            <div class="mb-4">
+                {% if verdict == 'Diabetic' %}
+                    <span class="badge-diabetic">Diabetic Positive</span>
+                {% else %}
+                    <span class="badge-nondiabetic">Diabetic Negative</span>
+                {% endif %}
+            </div>
+            
+            <h4 class="text-white-50">Patient Name: <strong class="text-white">{{ patient_name }}</strong></h4>
+        </div>
+
+        <!-- risk percentage progress card -->
+        <div class="glass-card mb-4">
+            <h4 class="text-white mb-3 text-center"><i class="fa-solid fa-gauge-simple-high text-primary me-2"></i> Calculated Risk Score</h4>
+            
+            <div class="p-4 bg-white-5 rounded-4 border border-white-5 text-center">
+                <h1 class="display-3 fw-bold mb-1 text-white" style="font-family: var(--font-heading);">{{ percentage }}%</h1>
+                
+                {% if category == 'Low Risk' %}
+                    <span class="text-success fw-bold text-uppercase"><i class="fa-solid fa-circle-check me-1"></i> {{ category }}</span>
+                {% elif category == 'Moderate Risk' %}
+                    <span class="text-warning fw-bold text-uppercase"><i class="fa-solid fa-triangle-exclamation me-1"></i> {{ category }}</span>
+                {% else %}
+                    <span class="text-danger fw-bold text-uppercase"><i class="fa-solid fa-circle-exclamation me-1"></i> {{ category }}</span>
+                {% endif %}
+                
+                <div class="risk-indicator-container mt-3" style="height: 14px;">
+                    <div class="risk-indicator-bar {% if percentage < 30 %}risk-level-low{% elif percentage <= 70 %}risk-level-moderate{% else %}risk-level-high{% endif %}" style="width: {{ percentage }}%;"></div>
+                </div>
+            </div>
+            
+            <p class="text-white-50 small text-center mt-3 mb-0">
+                This percentage represents the probability score calculated by the Random Forest Classifier based on the Pima training features.
+            </p>
+        </div>
+
+        <!-- personalized medical recommendations -->
+        <div class="glass-card mb-4">
+            <h4 class="text-white mb-4"><i class="fa-solid fa-notes-medical text-primary me-2"></i> Clinical Advice & Recommendations</h4>
+            
+            <div class="rec-list">
+                <!-- glucose check -->
+                {% if glucose >= 140 %}
+                <div class="rec-item">
+                    <div class="rec-icon rec-icon-danger">
+                        <i class="fa-solid fa-dropper"></i>
+                    </div>
+                    <div class="rec-body">
+                        <div class="rec-title text-danger">Elevated Glucose Level ({{ glucose }} mg/dL)</div>
+                        <p class="rec-text">Glucose is above postprandial reference ranges. Consult a general physician, reduce refined carbohydrate consumption, and monitor sugar levels daily.</p>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- BMI check -->
+                {% if bmi >= 25.0 %}
+                <div class="rec-item">
+                    <div class="rec-icon rec-icon-danger">
+                        <i class="fa-solid fa-weight-scale"></i>
+                    </div>
+                    <div class="rec-body">
+                        <div class="rec-title text-danger">High BMI Indicator ({{ bmi }})</div>
+                        <p class="rec-text">Body Mass Index is in the overweight or obese category. Aim for moderate cardiovascular activity (150 minutes per week) and seek dietetic guidance.</p>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- BP check -->
+                {% if bp >= 90.0 %}
+                <div class="rec-item">
+                    <div class="rec-icon rec-icon-warning">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <div class="rec-body">
+                        <div class="rec-title text-warning">Elevated Diastolic BP ({{ bp }} mm Hg)</div>
+                        <p class="rec-text">Blood pressure exceeds standard thresholds. Limit dietary sodium, monitor pressure twice weekly, and practice stress-reduction exercises.</p>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Age check -->
+                {% if age >= 45 %}
+                <div class="rec-item">
+                    <div class="rec-icon rec-icon-warning">
+                        <i class="fa-solid fa-calendar-day"></i>
+                    </div>
+                    <div class="rec-body">
+                        <div class="rec-title text-warning">Age Risk Scaling factor ({{ age }} years)</div>
+                        <p class="rec-text">Patient is in a high-risk demographic category. Keep up with annual metabolic and lipid screenings.</p>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- General normal advice -->
+                {% if glucose < 140 and bmi < 25.0 and bp < 90.0 %}
+                <div class="rec-item">
+                    <div class="rec-icon rec-icon-success">
+                        <i class="fa-solid fa-shield-heart"></i>
+                    </div>
+                    <div class="rec-body">
+                        <div class="rec-title text-success">Healthy Clinical Metrics</div>
+                        <p class="rec-text">Primary clinical indicators (Glucose, BMI, Blood Pressure) are within reference limits. Maintain a healthy lifestyle and test annually.</p>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="alert alert-info mt-3 small mb-0" role="alert">
+                <i class="fa-solid fa-circle-info me-2"></i>
+                <strong>Disclaimer:</strong> This application serves screening support. It does not substitute professional medical diagnosis.
+            </div>
+        </div>
+
+        <!-- back button -->
+        <div class="text-center">
+            <a href="{{ url_for('predict') }}" class="btn btn-primary-gradient py-3 px-5 text-dark font-weight-bold">
+                <i class="fa-solid fa-circle-chevron-left me-2 text-dark"></i> Run New Diagnostic Assessment
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
